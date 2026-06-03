@@ -26,3 +26,4 @@ async function NoteDetails({ params }: NoteDetailsProps) {
   );
 }
 export default NoteDetails;
+

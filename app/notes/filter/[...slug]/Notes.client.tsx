@@ -13,19 +13,26 @@ import Pagination from "@/components/Pagination/Pagination";
 import SearchBox from "@/components/SearchBox/SearchBox";
 import Modal from "@/components/Modal/Modal";
 import NoteForm from "@/components/NoteForm/NoteForm";
+import { NoteTag } from "@/types/note";
 
-export default function NotesClient() {
-  const [page, setPage] = useState(1);
+type Props = {
+  tag?: NoteTag;
+  initialPage?: number;
+};
+
+export default function NotesClient({ tag, initialPage = 1 }: Props) {
+  const [page, setPage] = useState(initialPage);
   const [query, setQuery] = useState("");
   const [inputValue, setInputValue] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["notes", page, query],
+    queryKey: ["notes", page, query, tag ?? null],
     queryFn: () =>
       fetchNotes({
         page,
         perPage: 12,
+        tag: tag,
         search: query,
       }),
     placeholderData: keepPreviousData,

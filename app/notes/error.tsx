@@ -1,9 +1,11 @@
 "use client";
-type ErrorProps = {
+
+type Props = {
   error: Error;
 };
 
-function Error({ error }: ErrorProps) {
+const Error = ({ error }: Props) => {
   return <p>Could not fetch the list of notes. {error.message}</p>;
-}
+};
+
 export default Error;

@@ -1,6 +1,10 @@
 import axios from "axios";
 import type { Note, NoteTag } from "../types/note";
 
+export function isValidTag(tag: string): tag is NoteTag {
+  return ["Todo", "Work", "Personal", "Meeting", "Shopping"].includes(tag);
+}
+
 export interface FetchNotesResponse {
   notes: Note[];
   totalPages: number;
@@ -10,6 +14,7 @@ export interface FetchNotesParams {
   search?: string;
   page: number;
   perPage: number;
+  tag?: NoteTag;
 }
 
 export interface CreateNoteData {
@@ -36,6 +41,7 @@ export async function fetchNotes(
       page: params.page,
       perPage: params.perPage,
       search: params.search || undefined,
+      tag: params.tag,
     },
   });
 
